@@ -211,7 +211,7 @@ const tzToday = () => new Date(Date.now() + 3*3600e3).toISOString().slice(0,10);
 const COLORS = ["#0d4fb8","#1b2a6b","#0a7bd6","#0b5a9e","#0e8f6b","#b3121b","#d17b00","#6b2bb3"];
 
 /* ---------- BACKENDS ---------- */
-let mode = ls.get("aaa_admin_mode") || "api", api = ls.get("aaa_ads_api") || "", pass = "";
+let mode = ls.get("aaa_admin_mode") || "api", api = ls.get("aaa_ads_api") || "https://tripleafm-ads.edwinmasai.workers.dev", pass = "";
 const IDB={ // hifadhi kubwa ya majaribio (IndexedDB) – haigongani na mifumo mingine
   db:null,
   open(){ if(this.db) return Promise.resolve(this.db); return new Promise((res,rej)=>{ let r; try{ r=indexedDB.open("tripleafm_demo",1) }catch(e){ return rej(e) }

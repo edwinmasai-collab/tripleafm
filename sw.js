@@ -1,5 +1,5 @@
 // Triple A FM — service worker: keeps the app shell offline; the live stream always goes to the network.
-const CACHE = "tripleafm-v2";
+const CACHE = "tripleafm-v3";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
