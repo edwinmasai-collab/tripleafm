@@ -107,18 +107,69 @@ form.ed{display:grid;gap:12px}
 .colors button.on{border-color:#fff;box-shadow:0 0 0 2px var(--cyan)}
 /* live preview – same look as the app */
 .pv-h{font-size:12px;color:var(--cyan);font-weight:700;letter-spacing:.5px;margin-bottom:6px}
-.ads{position:relative;border-radius:18px;overflow:hidden;border:1px solid #7fc9ff44;background:#031437;box-shadow:0 12px 40px #0008}
-.ad{position:relative;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;min-height:112px}
-.ad.hasimg{grid-template-columns:1fr;padding:0;min-height:0}
+/* == mitindo ileile ya app == */
+
+.ads{position:relative;width:min(100%,440px);border-radius:20px;padding:3px;isolation:isolate;overflow:hidden;box-shadow:0 14px 44px #000a}
+.ads::before{content:"";position:absolute;inset:-60%;z-index:-2;background:conic-gradient(from 0deg,#ffc93c,#ff3df2,#41c8ff,#2ee66b,#ffc93c);animation:spinB 6s linear infinite}
+.ads::after{content:"";position:absolute;inset:3px;z-index:-1;border-radius:17px;background:#031437}
+@keyframes spinB{to{transform:rotate(360deg)}}
+.ad-stack{display:grid;border-radius:17px;overflow:hidden;position:relative}
+.ad{grid-area:1/1;visibility:hidden;opacity:0;position:relative;padding:16px 16px 34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;align-content:center;text-align:start;min-height:120px;cursor:pointer;overflow:hidden;
+ background:var(--c,#0d4fb8);background:radial-gradient(120% 140% at 100% 0%,#ffffff2e,transparent 55%),radial-gradient(circle at 15% 120%,#00000055,transparent 60%),linear-gradient(135deg,var(--c,#0d4fb8),color-mix(in srgb,var(--c,#0d4fb8) 45%,#000 55%))}
+.ad::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);transform:skewX(-18deg);pointer-events:none}
+.ad.cur{visibility:visible;opacity:1;z-index:1}
+.ad.cur::after{animation:shine 3.2s ease-in-out .6s infinite}
+@keyframes shine{0%{left:-60%}45%,100%{left:130%}}
+.ad.cur.a-slide{animation:aSlide .7s cubic-bezier(.2,.8,.2,1)}
+.ad.cur.a-zoom{animation:aZoom .7s cubic-bezier(.2,.8,.2,1)}
+.ad.cur.a-flip{animation:aFlip .8s cubic-bezier(.2,.8,.2,1)}
+.ad.cur.a-fade{animation:aFade .9s ease}
+.ad.cur.a-bounce{animation:aBounce .9s cubic-bezier(.3,1.6,.5,1)}
+@keyframes aSlide{from{transform:translateX(60px);opacity:0}to{transform:none;opacity:1}}
+[dir=rtl] .ad.cur.a-slide{animation-name:aSlideR}
+@keyframes aSlideR{from{transform:translateX(-60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes aZoom{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+@keyframes aFlip{from{transform:perspective(700px) rotateY(85deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes aFade{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+@keyframes aBounce{0%{transform:translateY(-40px);opacity:0}60%{transform:translateY(6px);opacity:1}100%{transform:none}}
+.ad-ic{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;font:900 20px "Exo 2",sans-serif;background:#ffffff26;box-shadow:inset 0 0 0 2px #ffffff55,0 6px 16px #0006;animation:icPulse 2.4s ease-in-out infinite}
+@keyframes icPulse{50%{transform:scale(1.07);box-shadow:inset 0 0 0 2px #fff,0 0 22px #ffffff88}}
+.ad small{display:block;font-size:11px;color:#fff2b0;letter-spacing:1px;font-weight:800}
+.ad b{display:block;font:800 18px/1.2 "Exo 2",sans-serif;text-shadow:0 2px 10px #0006}
+.ad p{font-size:13px;color:#ffffffd9;margin-top:3px}
+.ad.hasimg{display:block;padding:0;min-height:0;background:#031437}
 .ad .bn{width:100%;aspect-ratio:2/1;object-fit:cover;display:block}
-.ad .cap{padding:12px 14px 14px}
-.ad-ic{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font:900 20px "Exo 2",sans-serif}
-.ad small{display:block;font-size:11px;color:var(--cyan);letter-spacing:1px;font-weight:700}
-.ad b{display:block;font:800 17px/1.2 "Exo 2",sans-serif}
-.ad p{font-size:13px;color:var(--dim);margin-top:3px}
+.ad .cap{padding:12px 14px 34px;background:var(--c,#0d4fb8);background:linear-gradient(135deg,var(--c,#0d4fb8),color-mix(in srgb,var(--c,#0d4fb8) 40%,#000 60%))}
 .ad .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
-.ad .acts span{font-size:12px;font-weight:700;padding:5px 10px;border-radius:99px;background:#fff;color:#0b2a6b}
-.ad .acts span.w{background:#25d366;color:#fff}
+.ad .aa{font-size:12px;font-weight:800;padding:6px 12px;border-radius:99px;background:#fff;color:#0b2a6b}
+.ad .aa.w{background:#25d366;color:#fff}
+.ad-bar{position:absolute;inset-inline:0;bottom:0;height:3px;z-index:3;background:#ffffff22}
+.ad-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffc93c,#fff)}
+.ad-dots{position:absolute;inset-inline:0;bottom:10px;z-index:3;display:flex;gap:6px;justify-content:center}
+.ad-dots i{width:7px;height:7px;border-radius:9px;background:#ffffff66;transition:width .3s;cursor:pointer}
+.ad-dots i.on{width:20px;background:#fff}
+.ad-lbl{position:absolute;z-index:4;top:8px;inset-inline-end:10px;font-size:10px;color:#fff;background:#020b1fb3;padding:1px 7px;border-radius:6px}
+
+
+.led{position:relative;display:flex;align-items:stretch;height:66px;border-radius:12px;overflow:hidden;background:#04050a;border:2px solid #1d2433;box-shadow:0 0 0 1px #000,0 10px 30px #0009,inset 0 0 18px #000;cursor:pointer;isolation:isolate}
+.led::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 0 1.2px,rgba(0,0,0,.32) 1.7px) 0 0/3px 3px}
+.led::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(180deg,#ffffff22,transparent 30%,transparent 70%,#00000066);animation:ledFlash 14s infinite}
+@keyframes ledFlash{0%,90%,100%{background-color:transparent}92%{background-color:#ffffff40}94%{background-color:transparent}96%{background-color:#ffffff30}}
+.led-tag{position:relative;z-index:2;flex:none;display:grid;place-items:center;padding:0 14px;background:linear-gradient(180deg,#ffc93c,#e09a00);color:#1a0d00;font:900 13px/1.05 "Exo 2",sans-serif;letter-spacing:1px;text-align:center;box-shadow:6px 0 14px #000a;max-width:130px}
+.led-win{position:relative;flex:1;overflow:hidden;direction:ltr}
+.led-track{display:flex;width:max-content;height:100%;animation:ledScroll var(--ledDur,30s) linear infinite}
+.led:hover .led-track{animation-play-state:paused}
+@keyframes ledScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.led-it{display:flex;align-items:center;gap:12px;height:100%;padding:0 26px;background:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff 15%),var(--c) 55%,color-mix(in srgb,var(--c) 60%,#000 40%));border-inline-end:3px solid #000;white-space:nowrap}
+.led-it img{height:46px;width:auto;max-width:92px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 2px #ffffff55}
+.led-it b{font:900 24px/1 "Exo 2",sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #ffffffaa,0 2px 0 #0006}
+.led-it span{font:700 15px Inter,sans-serif;color:#fff5c2;text-shadow:0 0 8px #ffe08a99}
+.led-it em{font:800 13px Inter,sans-serif;font-style:normal;padding:5px 10px;border-radius:6px;background:#fff;color:#111}
+.led-sep{display:grid;place-items:center;padding:0 16px;color:#ffc93c;font-size:22px;text-shadow:0 0 12px #ffc93c;background:#000}
+@media (max-width:600px){.led{height:54px}.led-it b{font-size:19px}.led-it span{font-size:13px}.led-it img{height:38px}.led-tag{font-size:11px;padding:0 10px;max-width:96px}}
+
+.ad .acts span.aa{display:inline-block}
+.pvrow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 .json{width:100%;min-height:160px;font:12px/1.4 ui-monospace,Consolas,monospace}
 </style>
 <section id="adminView" class="hide">
@@ -150,7 +201,10 @@ form.ed{display:grid;gap:12px}
       <div class="panel" id="editor">
         <div class="ph"><h3 id="edTitle">Ongeza tangazo jipya</h3><button class="btn sm" id="newBtn" type="button">+ Jipya</button></div>
         <form class="ed" id="edForm">
-          <div><div class="pv-h">MUONEKANO KWENYE APP</div><div class="ads"><div id="preview"></div></div></div>
+          <div><div class="pvrow"><div class="pv-h" style="margin:0">MUONEKANO KWENYE APP</div><button type="button" class="btn sm" id="replayBtn">▶ Rudia animation</button></div>
+            <div class="ads" style="width:100%"><div class="ad-stack" id="preview"></div><div class="ad-bar"><i id="pvBar"></i></div></div>
+            <div class="pv-h" style="margin-top:12px">UBAO WA LED (kama umechaguliwa)</div>
+            <div class="led" id="pvLed"></div></div>
           <div class="drop" id="drop" tabindex="0" role="button" aria-label="Pakia picha ya bango">
             <div id="dropIn">📷 Gusa au buruta picha ya bango hapa<br><span class="muted">JPG/PNG · inapunguzwa yenyewe · upana 2:1 ni bora (mf. 1200×600)</span></div>
           </div>
@@ -168,12 +222,22 @@ form.ed{display:grid;gap:12px}
           </div>
           <label>Link (website / ukurasa)<input id="f_link" maxlength="300" inputmode="url" placeholder="https://…"></label>
           <div class="two">
-            <label>Tarehe ya kuanza<input id="f_start" type="date"></label>
-            <label>Tarehe ya kuisha<input id="f_end" type="date"></label>
+            <label>Tarehe ya kuanza<input id="f_sd" type="date"></label>
+            <label>Saa ya kuanza<input id="f_st" type="time"></label>
+          </div>
+          <div class="two">
+            <label>Tarehe ya kuisha<input id="f_ed" type="date"></label>
+            <label>Saa ya kuisha<input id="f_et" type="time"></label>
+          </div>
+          <p class="muted" style="margin-top:-4px">Saa za Tanzania (EAT). Ukiacha saa wazi: kuanza = 00:00, kuisha = 23:59. Ukiacha tarehe ya kuisha wazi, tangazo ni la kudumu.</p>
+          <div class="two">
+            <label>Muda wa kuonekana (sekunde)<input id="f_dur" type="number" min="3" max="60" value="6"></label>
+            <label>Mtindo wa kuingia (animation)<select id="f_anim">
+              <option value="slide">Kuteleza (slide)</option><option value="zoom">Kukuza (zoom)</option><option value="flip">Kugeuka (flip)</option><option value="fade">Kufifia (fade)</option><option value="bounce">Kudunda (bounce)</option></select></label>
           </div>
           <div>
             <div class="muted" style="margin-bottom:6px">Lionekane wapi</div>
-            <div class="chk"><label><input type="checkbox" id="pl_login" checked>Ukurasa wa kuingia</label><label><input type="checkbox" id="pl_dash" checked>Dashboard</label></div>
+            <div class="chk"><label><input type="checkbox" id="pl_login" checked>Ukurasa wa kuingia</label><label><input type="checkbox" id="pl_dash" checked>Dashboard</label><label><input type="checkbox" id="pl_led">Ubao wa LED unaotembea</label></div>
           </div>
           <div class="two">
             <label>Mpangilio (namba ndogo = kwanza)<input id="f_sort" type="number" value="0"></label>
@@ -188,7 +252,7 @@ form.ed{display:grid;gap:12px}
       </div>
     </div>
     <div class="panel hide" id="exportPanel" style="margin-top:16px">
-      <div class="ph"><h3>ads.json – kwa GitHub (bila server)</h3><button class="btn sm" id="copyJson">Nakili</button></div>
+      <div class="ph"><h3>ads.json – kwa GitHub (bila server)</h3><div style="display:flex;gap:8px"><button class="btn sm" id="copyJson">Nakili</button><button class="btn sm red" id="closeJson">✕ Funga</button></div></div>
       <p class="muted" style="margin-bottom:8px">Nakili maandishi haya, weka kwenye faili <b>ads.json</b> pembeni ya index.html kwenye GitHub. App itasoma matangazo kutoka hapo kama server haijawekwa.</p>
       <textarea class="json" id="jsonOut" readonly></textarea>
     </div>
@@ -208,6 +272,11 @@ function shrink(src,max,q){ return new Promise(res=>{ const im=new Image(); im.o
   const c=cv.getContext("2d"); c.fillStyle="#fff"; c.fillRect(0,0,cv.width,cv.height); c.drawImage(im,0,0,cv.width,cv.height); res(cv.toDataURL("image/jpeg",q)); };
   im.onerror=()=>res(src); im.src=src; }); }
 const tzToday = () => new Date(Date.now() + 3*3600e3).toISOString().slice(0,10);
+const tzNow = () => new Date(Date.now() + 3*3600e3).toISOString().slice(0,16);
+const nS = v => !v ? "" : (v.length===10 ? v+"T00:00" : v);
+const nE = v => !v ? "" : (v.length===10 ? v+"T23:59" : v);
+const fmtDT = v => { if(!v) return ""; const [d,tm]=v.split("T"); const [y,m,dd]=d.split("-"); return `${dd}/${m}/${y}${tm?" "+tm:""}`; };
+const ANIM_LBL = {slide:"slide",zoom:"zoom",flip:"flip",fade:"fade",bounce:"bounce"};
 const COLORS = ["#0d4fb8","#1b2a6b","#0a7bd6","#0b5a9e","#0e8f6b","#b3121b","#d17b00","#6b2bb3"];
 
 /* ---------- BACKENDS ---------- */
@@ -272,8 +341,8 @@ if(mode==="api" && api && ss.get("aaa_pass")){ $("pass").value=ss.get("aaa_pass"
 
 /* ---------- LIST ---------- */
 let ads=[], filter="all", editId=null, pendingImg="", removeImg=false, curImg="", color=COLORS[0];
-function status(a){ const t=tzToday(); if(!a.active) return ["off","Limezimwa","p-off"]; if(a.start && a.start>t) return ["wait","Linaanza "+a.start,"p-wait"];
-  if(a.end && a.end<t) return ["end","Liliisha "+a.end,"p-end"]; return ["live","Linaendelea","p-ok"]; }
+function status(a){ const n=tzNow(); if(!a.active) return ["off","Limezimwa","p-off"]; if(a.start && nS(a.start)>n) return ["wait","Linaanza "+fmtDT(a.start),"p-wait"];
+  if(a.end && nE(a.end)<n) return ["end","Liliisha "+fmtDT(a.end),"p-end"]; return ["live","Linaendelea","p-ok"]; }
 async function load(){
   try { ads = await B().list(); } catch(e){ toast(e.message,true); ads=[]; }
   ads.sort((a,b)=>(a.sort||0)-(b.sort||0)); render();
@@ -284,11 +353,11 @@ function render(){
   $("kLive").textContent=live; $("kAll").textContent=ads.length; $("kViews").textContent=v.toLocaleString(); $("kClicks").textContent=c.toLocaleString();
   const rows = ads.filter(a=>filter==="all"||status(a)[0]===filter);
   $("list").innerHTML = rows.length ? rows.map(a=>{ const [,lbl,cls]=status(a); const ctr=a.views?((a.clicks||0)/a.views*100).toFixed(1):"0.0";
-    const pl=(a.places||[]).map(p=>p==="login"?"Kuingia":"Dashboard").join(" + ");
+    const pl=(a.places||[]).map(p=>({login:"Kuingia",dash:"Dashboard",led:"LED"})[p]||p).join(" + ")+` · ⏱ ${a.dur||6}s · ${ANIM_LBL[a.anim]||"slide"}`;
     return `<div class="item ${a.id===editId?"sel":""}">
       ${a.img?`<img class="thumb" src="${esc(a.img)}" alt="">`:`<div class="thumb" style="background:${esc(a.color||"#0d4fb8")}">${esc((a.sponsor||a.title||"AD").slice(0,3).toUpperCase())}</div>`}
       <div><b>${esc(a.title)}</b><div class="meta">${esc(a.sponsor||"—")} · ${esc(pl)}</div>
-        <div style="margin-top:4px"><span class="pill ${cls}">${esc(lbl)}</span>${a.end&&status(a)[0]==="live"?`<span class="meta">hadi ${esc(a.end)}</span>`:""}</div>
+        <div style="margin-top:4px"><span class="pill ${cls}">${esc(lbl)}</span>${a.end&&status(a)[0]==="live"?`<span class="meta">hadi ${esc(fmtDT(a.end))}</span>`:""}</div>
         <div class="stat">👁 ${(a.views||0).toLocaleString()} · 👆 ${(a.clicks||0).toLocaleString()} · ${ctr}%</div>
         <div class="row-act"><button class="btn sm" data-ed="${esc(a.id)}">✏ Hariri</button>
           <button class="btn sm" data-tg="${esc(a.id)}">${a.active?"⏸ Zima":"▶ Washa"}</button>
@@ -310,15 +379,19 @@ $("list").onclick = async e => {
 $("colors").innerHTML = COLORS.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Rangi ${c}"></button>`).join("");
 $("colors").onclick = e => { const b=e.target.closest("[data-c]"); if(!b) return; color=b.dataset.c; paintColors(); preview(); };
 function paintColors(){ [...$("colors").children].forEach(b=>b.classList.toggle("on",b.dataset.c===color)); }
-const F = ["sponsor","badge","title","text","phone","whatsapp","link","start","end","sort"];
+const F = ["sponsor","badge","title","text","phone","whatsapp","link","sort","dur"];
 function fill(a){
   editId=a?a.id:null; pendingImg=""; removeImg=false; curImg=a?(a.img||""):"";
-  F.forEach(k=>$("f_"+k).value = a ? (a[k] ?? "") : (k==="sort"?0:""));
+  F.forEach(k=>$("f_"+k).value = a ? (a[k] ?? (k==="dur"?6:"")) : (k==="sort"?0:k==="dur"?6:""));
+  const sp=v=>[(v||"").slice(0,10),(v||"").length>10?v.slice(11,16):""];
+  [$("f_sd").value,$("f_st").value]=sp(a&&a.start); [$("f_ed").value,$("f_et").value]=sp(a&&a.end);
+  $("f_anim").value = a&&ANIM_LBL[a.anim] ? a.anim : "slide";
+  $("pl_led").checked = a ? (a.places||[]).includes("led") : false;
   $("pl_login").checked = a ? (a.places||[]).includes("login") : true;
   $("pl_dash").checked  = a ? (a.places||[]).includes("dash")  : true;
   $("f_active").checked = a ? !!a.active : true;
   color = a && a.color ? a.color : COLORS[0]; paintColors();
-  if(!a) $("f_start").value = tzToday();
+  if(!a) $("f_sd").value = tzToday();
   $("edTitle").textContent = a ? "Hariri tangazo" : "Ongeza tangazo jipya";
   showImg(); preview(); render();
 }
@@ -342,26 +415,47 @@ function takeFile(f){
     const cv=document.createElement("canvas"); cv.width=Math.round(img.width*k); cv.height=Math.round(img.height*k);
     const c=cv.getContext("2d"); c.fillStyle="#fff"; c.fillRect(0,0,cv.width,cv.height); c.drawImage(img,0,0,cv.width,cv.height);
     const lim = 600000; let q=.85, d=cv.toDataURL("image/jpeg",q); while(d.length>lim && q>.35){ q-=.08; d=cv.toDataURL("image/jpeg",q); }
-    pendingImg=d; removeImg=false; URL.revokeObjectURL(u); showImg(); preview();
+    pendingImg=d; removeImg=false; URL.revokeObjectURL(u); showImg(); preview(true);
     toast("Picha imeandaliwa ("+Math.round(d.length*.75/1024)+" KB)"); };
   img.onerror = () => toast("Picha imeshindwa kusomeka", true);
   img.src=u;
 }
 const v=id=>$(id).value.trim();
 function collect(){ return { id:editId||undefined, sponsor:v("f_sponsor"), badge:v("f_badge"), title:v("f_title"), text:v("f_text"),
-  phone:v("f_phone"), whatsapp:v("f_whatsapp"), link:v("f_link"), start:$("f_start").value, end:$("f_end").value,
+  phone:v("f_phone"), whatsapp:v("f_whatsapp"), link:v("f_link"),
+  start: $("f_sd").value ? $("f_sd").value + ($("f_st").value ? "T"+$("f_st").value : "") : "",
+  end:   $("f_ed").value ? $("f_ed").value + ($("f_et").value ? "T"+$("f_et").value : "") : "",
+  dur: Math.max(3, Math.min(60, +$("f_dur").value || 6)), anim: $("f_anim").value,
   sort:+$("f_sort").value||0, color, active:$("f_active").checked,
-  places:[$("pl_login").checked&&"login",$("pl_dash").checked&&"dash"].filter(Boolean) }; }
-function preview(){ const a=collect(); const src = removeImg ? "" : (pendingImg||curImg);
-  const acts = `${a.phone?`<span>📞 Piga</span>`:""}${a.whatsapp?`<span class="w">WhatsApp</span>`:""}${a.link?`<span>Fungua ↗</span>`:""}`;
-  const body = `<small>${esc(a.badge||"TANGAZO")}${a.sponsor?" · "+esc(a.sponsor):""}</small><b>${esc(a.title||"Kichwa cha tangazo")}</b>${a.text?`<p>${esc(a.text)}</p>`:""}${acts?`<div class="acts">${acts}</div>`:""}`;
-  $("preview").innerHTML = src ? `<div class="ad hasimg"><img class="bn" src="${esc(src)}" alt=""><div class="cap">${body}</div></div>`
-    : `<div class="ad"><span class="ad-ic" style="background:${esc(a.color)};box-shadow:inset 0 0 0 1px #41c8ff66">${esc((a.sponsor||"AD").slice(0,3).toUpperCase())}</span><div>${body}</div></div>`; }
+  places:[$("pl_login").checked&&"login",$("pl_dash").checked&&"dash",$("pl_led").checked&&"led"].filter(Boolean) }; }
+let lastAnim="";
+function preview(force){ const a=collect(); const src = removeImg ? "" : (pendingImg||curImg);
+  const acts = `${a.phone?`<span class="aa">📞 Piga</span>`:""}${a.whatsapp?`<span class="aa w">WhatsApp</span>`:""}${a.link?`<span class="aa">Fungua ↗</span>`:""}`;
+  const body = `<small>${esc(a.badge||"TANGAZO")}${a.sponsor&&src?" · "+esc(a.sponsor):""}</small><b>${esc(a.title||"Kichwa cha tangazo")}</b>${a.text?`<p>${esc(a.text)}</p>`:""}${acts?`<div class="acts">${acts}</div>`:""}`;
+  const st=`--c:${esc(a.color)}`;
+  $("preview").innerHTML = src ? `<div class="ad hasimg cur" style="${st}"><img class="bn" src="${esc(src)}" alt=""><div class="cap">${body}</div></div>`
+    : `<div class="ad cur" style="${st}"><span class="ad-ic">${esc((a.sponsor||"AD").slice(0,4).toUpperCase())}</span><div>${body}</div></div>`;
+  if(force || a.anim!==lastAnim){ lastAnim=a.anim; replay(); }
+  // LED
+  const led=$("pvLed");
+  if(!a.places.includes("led")){ led.style.display="none"; return; } led.style.display="";
+  const big = a.sponsor && a.sponsor.length>4 ? a.sponsor : (a.title||"Kichwa");
+  const small = a.sponsor && a.sponsor.length>4 ? a.title : (a.text||"");
+  const cta = a.phone ? "📞 "+a.phone : a.whatsapp ? "WhatsApp "+a.whatsapp : a.link ? "Fungua ↗" : "";
+  const it = `<div class="led-it" style="${st}">${src?`<img src="${esc(src)}" alt="">`:""}<b>${esc(big)}</b><span>${esc(small)}</span>${cta?`<em>${esc(cta)}</em>`:""}</div><div class="led-sep">✦</div>`;
+  const half = it+it+it;
+  if(led.dataset.sig!==half){ led.dataset.sig=half; led.innerHTML=`<div class="led-tag">WADHAMINI WETU</div><div class="led-win"><div class="led-track" style="--ledDur:18s">${half}${half}</div></div>`; }
+}
+function replay(){ const el=$("preview").firstElementChild; if(!el) return; const a=collect();
+  el.classList.remove("a-slide","a-zoom","a-flip","a-fade","a-bounce"); void el.offsetWidth; el.classList.add("a-"+a.anim);
+  const bar=$("pvBar"); bar.style.transition="none"; bar.style.width="0"; void bar.offsetWidth; bar.style.transition=`width ${a.dur}s linear`; bar.style.width="100%"; }
+$("replayBtn").onclick = () => replay();
 $("edForm").addEventListener("input", preview);
 $("edForm").addEventListener("submit", async e => { e.preventDefault();
   const a=collect(); if(!a.title) return toast("Andika kichwa cha tangazo", true);
   if(!a.places.length) return toast("Chagua angalau sehemu moja ya kuonekana", true);
-  if(a.start && a.end && a.end < a.start) return toast("Tarehe ya kuisha iko kabla ya kuanza", true);
+  if(a.start && a.end && nE(a.end) <= nS(a.start)) return toast("Muda wa kuisha uko kabla ya kuanza", true);
+  if(($("f_st").value && !$("f_sd").value) || ($("f_et").value && !$("f_ed").value)) return toast("Weka tarehe pamoja na saa", true);
   if(pendingImg) a.image=pendingImg; if(removeImg) a.removeImage=true;
   $("saveBtn").disabled=true; $("saveBtn").textContent="Inahifadhi…";
   try { await B().save(a); toast(editId?"Tangazo limehaririwa ✓":"Tangazo limeongezwa ✓"); reset(); await load(); }
@@ -369,8 +463,10 @@ $("edForm").addEventListener("submit", async e => { e.preventDefault();
   finally { $("saveBtn").disabled=false; $("saveBtn").textContent="💾 Hifadhi tangazo"; } });
 
 /* ---------- EXPORT ads.json ---------- */
-$("exportBtn").onclick = () => { const out = { updated: new Date().toISOString(), ads: ads.map(({views,clicks,created,updated,...a})=>a) };
-  $("jsonOut").value = JSON.stringify(out, null, 1); $("exportPanel").classList.remove("hide"); $("exportPanel").scrollIntoView({behavior:"smooth"}); };
+$("exportBtn").onclick = () => { const p=$("exportPanel"); if(!p.classList.contains("hide")){ p.classList.add("hide"); return; }
+  const out = { updated: new Date().toISOString(), ads: ads.map(({views,clicks,created,updated,...a})=>a) };
+  $("jsonOut").value = JSON.stringify(out, null, 1); p.classList.remove("hide"); p.scrollIntoView({behavior:"smooth"}); };
+$("closeJson").onclick = () => { $("exportPanel").classList.add("hide"); window.scrollTo({top:0,behavior:"smooth"}); };
 $("copyJson").onclick = async () => { try{ await navigator.clipboard.writeText($("jsonOut").value); toast("Imenakiliwa ✓"); } catch(e){ $("jsonOut").select(); toast("Chagua yote na unakili (Ctrl+C)"); } };
 $("refreshBtn").onclick = load;
 
